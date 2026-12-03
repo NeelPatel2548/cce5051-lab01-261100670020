@@ -137,7 +137,18 @@ The = symbol means the original and rewritten commits contain equivalent changes
 **Final `git lg`:**
 
 ```text
-TODO
+./scripts/check.sh ex04
+== ex04 · reset vs revert
+  [PASS] shared history was not rewritten (old origin tip is an ancestor of main)
+  [PASS] origin has your main (pushed without force)
+  [PASS] exactly two new commits: the config loader and the revert
+  [PASS] debug_hooks.py is gone from main
+  [PASS] config_loader.py has the complete (part 2) content
+  [PASS] greet() is fixed
+  [PASS] working tree clean
+
+Result: 7 passed, 0 failed  (git 2.56.0)
+
 ```
 
 ## Exercise 5 · Disaster recovery with reflog
@@ -145,18 +156,42 @@ TODO
 **The reflog I used (lines I relied on marked with `<==`):**
 
 ```text
-TODO
+67e3d41 HEAD@{0}: reset: moving to HEAD~3
+a0c2e25 HEAD@{1}: checkout: moving from experiment to main
+253625e HEAD@{2}: commit: Experiment: benchmark notes  <==
+6c8876f HEAD@{3}: commit: Experiment: parallel export
+a0c2e25 HEAD@{4}: checkout: moving from main to experiment
+a0c2e25 HEAD@{5}: commit: Add export tests  <==
+8a9e53a HEAD@{6}: commit: Add JSON export
+430033b HEAD@{7}: commit: Add CSV export
+67e3d41 HEAD@{8}: commit (initial): Initial exporter skeleton
+
 ```
 
 **Recovery commands:**
+git reset --hard a0c2e25
+git branch experiment 253625e
 
 ```bash
-TODO
+./scripts/check.sh ex05
+== ex05 · disaster recovery with reflog
+  [PASS] you actually ran the disaster (reset --hard HEAD~3 is in the reflog)
+  [PASS] main is back at 'Add export tests'
+  [PASS] main has all four original commits
+  [PASS] experiment branch restored (2 commits on top of main)
+  [PASS] experiment tip is 'Experiment: benchmark notes'
+  [PASS] experiment was deleted and re-created (new reflog)
+
+Result: 6 passed, 0 failed  (git 2.56.0)
+
 ```
 
-**Why the deleted branch was still recoverable:** TODO
+**Why the deleted branch was still recoverable:** 
+Deleting the experiment branch removed its branch reference but did not immediately delete its commits. The commits were still accessible through the HEAD reflog, allowing me to recreate the experiment branch at its original commit.
 
-**One loss the reflog cannot recover:** TODO
+**One loss the reflog cannot recover:**
+The reflog cannot recover uncommitted changes permanently discarded by git reset --hard, because those changes were never recorded in Git history.
+
 
 ## Exercise 6 · Interactive rebase
 
