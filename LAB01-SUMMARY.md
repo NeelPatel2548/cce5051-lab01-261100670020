@@ -93,17 +93,36 @@ Result: 8 passed, 0 failed  (git 2.56.0)
 
 ## Exercise 3 · Rebase with repeated conflicts
 
-**Where the rebase stopped, and why commit B didn't:** TODO
+**Where the rebase stopped, and why commit B didn't:** 
+The rebase stopped twice: first at Add period to header and again at Add page count to footer. Both commits modified the same report sections that had also been changed on main, causing conflicts. The Add row summary commit did not stop because its changes applied cleanly without conflicting with main.
 
-**What *ours* / *theirs* meant at stop 1:** TODO
+**What *ours* / *theirs* meant at stop 1:** 
+During the rebase, ours referred to the new base (main and previously replayed commits), while theirs referred to the feature commit currently being replayed (Add period to header).
 
 **`git range-diff main ORIG_HEAD HEAD`:**
 
 ```text
-TODO
+1:  69aab5d < -:  ------- Add period to header
+-:  ------- > 1:  062b038 Add period to header
+2:  b2cc98e = 2:  0084ec5 Add row summary
+3:  8800784 < -:  ------- Add page count to footer
+-:  ------- > 3:  815fb89 Add page count to footer
+
+== ex03 · rebase with repeated conflicts
+  [PASS] no rebase in progress
+  [PASS] feature/report-polish sits directly on top of main
+  [PASS] feature/report-polish has exactly 3 commits, none of them merges
+  [PASS] commit subjects preserved in order
+  [PASS] header keeps main's title AND the new period
+  [PASS] footer keeps main's v2 AND the page count
+  [PASS] no conflict markers
+
+Result: 7 passed, 0 failed  (git 2.56.0)
+
 ```
 
-**Meaning of the `=` and `!` lines:** TODO
+**Meaning of the `=` and `!` lines:** 
+The = symbol means the original and rewritten commits contain equivalent changes. A ! would indicate that Git paired two commits but detected that their patches changed during the rebase. The < and > lines show old and new commits that were not paired as equivalent patches.
 
 ## Exercise 4 · Reset vs revert
 
