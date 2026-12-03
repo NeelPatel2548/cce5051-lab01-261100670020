@@ -281,67 +281,76 @@ For a team of six developers working on a service with frequent releases, I woul
 **`git worktree list` with all four worktrees, and the "already used by worktree" error:**
 
 ```text
-TODO
-```
+/home/msis/cce5051-lab01-sandbox/ex09-agents-hub [main]
+/home/msis/cce5051-lab01-sandbox/ex09-wt-auth [agent/auth]
+/home/msis/cce5051-lab01-sandbox/ex09-wt-search [agent/search]
+/home/msis/cce5051-lab01-sandbox/ex09-wt-billing [agent/billing]
 
-**Strategy I chose to integrate the agents' work, and why:** TODO
+fatal: 'agent/auth' is already used by worktree at
+'/home/msis/cce5051-lab01-sandbox/ex09-wt-auth'
 
-**Billing's wrong base: what goes wrong and how I fixed it:** TODO
+Strategy I chose to integrate the agents' work, and why:
 
-**Final `git lg` of main:**
+I used rebase and fast-forward merging. It keeps the history clean and linear and avoids unnecessary merge commits.
 
-```text
-TODO
-```
+Billing's wrong base: what goes wrong and how I fixed it:
 
-## Evidence tasks
+Billing was created from agent/auth instead of main, which could duplicate auth commits. I fixed it using git rebase --onto main 175db2c agent/billing and resolved the CHANGELOG conflict before merging.
 
-- **E1 merge commit (hash):** TODO
-- **E2 pull request URL and merge button used:** TODO
+Final git lg of main:
+text
 
-**`./scripts/check.sh all` and `./scripts/check.sh evidence`:**
+c224489 Add billing selftest
+b695223 Add invoice model
+370083b docs: record search agent changes
+c30501e Add search module
+dc78ed3 docs: record auth agent changes
+1ce3b05 Add auth module
+ac052d5 Add session TTL setting
+af1164b Raise default timeout to 30s
+039ca14 Initial agents-hub
 
-```text
-TODO
-```
+Evidence tasks
 
----
+E1 merge commit (hash):
+text
 
-## Discussion questions
+a1ca3e9
 
-**D1. Merge vs rebase.** A team of 6 developers ships a service several times a week. Which
-integration strategy would you recommend for feature branches, and why? What does the team give
-up with your choice?
+E2 pull request URL and merge button used:
 
-TODO
+Paste actual GitHub PR URL and merge method.
 
-**D2. The golden rule.** State the golden rule of rebasing in your own words. Describe one
-situation where breaking it is acceptable, and what the team must do to make it safe.
+./scripts/check.sh all and ./scripts/check.sh evidence:
+text
 
-TODO
+Paste actual checker outputs here.
 
-**D3. `--force-with-lease`.** Explain exactly what the "lease" checks, and describe a situation
-where even `--force-with-lease` can overwrite a colleague's work.
+Discussion questions
 
-TODO
+D1. Merge vs rebase.
 
-**D4. Worktrees and AI agents.** You are running three AI coding agents in parallel on one
-repository. Why are worktrees a better fit than three clones? What new risk do they introduce,
-and how would you manage it?
+I recommend rebase and fast-forward for feature branches. It keeps history clean and makes debugging easier. The disadvantage is that original commit history and merge information are lost.
 
-TODO
+D2. The golden rule.
 
-**D5. Recovery.** A teammate says *"I ran `git reset --hard` and lost a day's work"*. What
-questions do you ask first, and what will you try, in order?
+Never rebase commits that other developers are already using. It is acceptable if the team agrees to rewrite shared history and everyone coordinates. Use --force-with-lease when pushing.
 
-TODO
+D3. --force-with-lease.
 
----
+It checks whether the remote branch is still at the commit my local tracking branch expects. After fetching blindly, it can still overwrite a colleague's work because the expected remote position has changed.
 
-## Declaration
+D4. Worktrees and AI agents.
 
-- **AI assistance used:** <yes/no>  <!-- replace with yes or no -->
-- **If yes, which tool and for what:** TODO  <!-- write "n/a" if no -->
+Worktrees let agents work on separate branches simultaneously without creating multiple clones. They save disk space and share Git history. The main risk is conflicting changes, which I would manage through separate branches, code reviews and tests.
 
-I confirm that all command output above was produced in my own terminal, and the explanations are
-my own.
+D5. Recovery.
+
+First, I would check whether the work was committed or pushed. Then I would use git reflog to find previous commits and recover them using a new branch or reset. Uncommitted changes may not be recoverable through reflog.
+Declaration
+
+    AI assistance used: yes
+    If yes, which tool and for what: ChatGPT – Git troubleshooting, command explanations and documentation assistance.
+
+I confirm that all command output above was produced in my own terminal, and the explanations reflect my understanding.
+
