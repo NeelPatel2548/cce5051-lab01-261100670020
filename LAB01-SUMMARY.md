@@ -198,20 +198,50 @@ The reflog cannot recover uncommitted changes permanently discarded by git reset
 **Part A: the todo list I used:**
 
 ```text
-TODO
+pick d5ca5ab Add search index
+fixup 79a79bb fix typo in index
+fixup 952f825 fixup! Add search index
+pick 83ed699 wip
+fixup 5885252 WIP debug print
+pick 89cd116 Add query parser
+fixup f268358 Remove debug print
+pick b7b02a2 add tests
+
 ```
 
 **Before / after `git log --oneline main..` and the tree ids:**
 
 ```text
-TODO
+b7b02a2 add tests
+952f825 fixup! Add search index
+f268358 Remove debug print
+89cd116 Add query parser
+5885252 WIP debug print
+79a79bb fix typo in index
+83ed699 wip
+d5ca5ab Add search index
+
+
+93c9cf6 Add search tests
+ab968cc Add query parser
+3d5e477 Add search index
+
 ```
 
-**Why equal tree ids matter:** TODO
+**Why equal tree ids matter:** 
+Before rebase:330c62f8a165d208f42487788cd8820ecb5a1203
 
-**Part B: reflog line and command used:** TODO
+After rebase:330c62f8a165d208f42487788cd8820ecb5a1203
 
-**When I'd use `squash` instead of `fixup`:** TODO
+Both tree IDs are identical, proving that the final code remained unchanged. Only the commit history was reorganized.
+
+**Part B: reflog line and command used:** 
+This restored the original four commits on the feature/export branch. The deleted JSON exporter was also recovered
+
+**When I'd use `squash` instead of `fixup`:**
+Use squash when you want to combine commits while retaining or editing their commit messages.
+
+Use fixup when you want to combine changes but discard the later commit's message and keep only the previous commit's message.
 
 ## Exercise 7 · `rebase --onto` & `--force-with-lease`
 
