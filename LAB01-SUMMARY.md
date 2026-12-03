@@ -20,12 +20,26 @@ How to fill this in
 **Conflicted `team.md` (with diff3 markers):**
 
 ```text
-TODO
+# Team
+
+<<<<<<< HEAD
+Lead: Ravi
+||||||| ...
+Lead: TBD
+=======
+Lead: Asha
+>>>>>>> feature/lead
+Repo: cce5051
+
 ```
 
-**What base / ours / theirs represented here:** TODO
+**What base / ours / theirs represented here:** 
+Base represents the original common version where the team lead was TBD.
+Ours represents the change made on the main branch, where Ravi was selected as lead.
+Theirs represents the incoming feature/lead branch, where Asha was selected as lead.
 
-**What `git merge --abort` restored and why it was safe:** TODO
+**What `git merge --abort` restored and why it was safe:** 
+git merge --abort restored the working tree and index to their pre-merge state, keeping Ravi as the lead. It was safe because the merge had not been committed, so Git could discard the incomplete merge operation without deleting either branch's commits.
 
 ## Exercise 2 · Multi-file conflicts
 
