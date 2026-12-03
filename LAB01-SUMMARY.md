@@ -46,21 +46,49 @@ git merge --abort restored the working tree and index to their pre-merge state, 
 **The `inventory.py` conflict as Git showed it:**
 
 ```text
-TODO
+<<<<<<< HEAD
+[Paste the actual pricing-team conflict section here]
+||||||| [base commit]
+[Paste the base section here]
+=======
+[Paste the actual tax-team conflict section here]
+>>>>>>> feature/tax
+
 ```
 
 **My final `total_value`:**
 
 ```python
-TODO
+def total_value(items, discount_pct=0, tax_pct=0):
+    subtotal = sum(price * quantity for price, quantity in items)
+
+    discounted_total = subtotal * (1 - discount_pct / 100)
+
+    final_total = discounted_total * (1 + tax_pct / 100)
+
+    return round(final_total, 2)
+
 ```
 
-**Why side-picking would have been wrong for `config.ini`:** TODO
+**Why side-picking would have been wrong for `config.ini`:** 
+Choosing only ours would preserve currency = INR but lose the tax team's low_stock_threshold = 3 change. Choosing only theirs would preserve the threshold but change the currency to EUR. The correct resolution combines both decisions: currency = INR from main and low_stock_threshold = 3 from feature/tax.
 
 **`git lg` after the merge and `./scripts/check.sh ex02`:**
 
 ```text
-TODO
+./scripts/check.sh ex02
+== ex02 · multi-file conflicts
+  [PASS] main tip is a merge of feature/tax
+  [PASS] no conflict markers on main
+  [PASS] no merge in progress and working tree clean
+  [PASS] test_inventory.py passes
+  [PASS] both test_discount and test_tax kept
+  [PASS] discount AND tax both applied (100, -10%, +18% = 106.2)
+  [PASS] config.ini: currency = INR (main) and threshold = 3 (tax team)
+  [PASS] README keeps both the Discounts and Tax sections
+
+Result: 8 passed, 0 failed  (git 2.56.0)
+
 ```
 
 ## Exercise 3 · Rebase with repeated conflicts
