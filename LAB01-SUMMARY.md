@@ -280,26 +280,41 @@ For a team of six developers working on a service with frequent releases, I woul
 
 **`git worktree list` with all four worktrees, and the "already used by worktree" error:**
 
-```text
-/home/msis/cce5051-lab01-sandbox/ex09-agents-hub [main]
-/home/msis/cce5051-lab01-sandbox/ex09-wt-auth [agent/auth]
-/home/msis/cce5051-lab01-sandbox/ex09-wt-search [agent/search]
-/home/msis/cce5051-lab01-sandbox/ex09-wt-billing [agent/billing]
+# Exercise 09: Agents Hub
 
+## Worktrees
+
+```text
+/home/msis/cce5051-lab01-sandbox/ex09-agents-hub    [main]
+/home/msis/cce5051-lab01-sandbox/ex09-wt-auth       [agent/auth]
+/home/msis/cce5051-lab01-sandbox/ex09-wt-search     [agent/search]
+/home/msis/cce5051-lab01-sandbox/ex09-wt-billing    [agent/billing]
+```
+
+```text
 fatal: 'agent/auth' is already used by worktree at
 '/home/msis/cce5051-lab01-sandbox/ex09-wt-auth'
+```
 
-Strategy I chose to integrate the agents' work, and why:
+## Integration Strategy
+
+**Strategy I chose to integrate the agents' work, and why:**
 
 I used rebase and fast-forward merging. It keeps the history clean and linear and avoids unnecessary merge commits.
 
-Billing's wrong base: what goes wrong and how I fixed it:
+## Billing's Wrong Base
 
-Billing was created from agent/auth instead of main, which could duplicate auth commits. I fixed it using git rebase --onto main 175db2c agent/billing and resolved the CHANGELOG conflict before merging.
+**What goes wrong and how I fixed it:**
 
-Final git lg of main:
-text
+Billing was created from `agent/auth` instead of `main`, which could duplicate auth commits. I fixed it using the command below and resolved the `CHANGELOG` conflict before merging.
 
+```bash
+git rebase --onto main 175db2c agent/billing
+```
+
+## Final `git lg` of `main`
+
+```text
 c224489 Add billing selftest
 b695223 Add invoice model
 370083b docs: record search agent changes
@@ -309,48 +324,60 @@ dc78ed3 docs: record auth agent changes
 ac052d5 Add session TTL setting
 af1164b Raise default timeout to 30s
 039ca14 Initial agents-hub
+```
 
-Evidence tasks
+## Evidence Tasks
 
-E1 merge commit (hash):
-text
+### E1: Merge Commit (Hash)
 
+```text
 a1ca3e9
+```
 
-E2 pull request URL and merge button used:
+### E2: Pull Request URL and Merge Button Used
 
-Paste actual GitHub PR URL and merge method.
+- **Pull request URL:** _Paste actual GitHub PR URL here._
+- **Merge method:** _Paste merge button used here._
 
-./scripts/check.sh all and ./scripts/check.sh evidence:
-text
+### Checker Output
 
-Paste actual checker outputs here.
+`./scripts/check.sh all`
 
-Discussion questions
+```text
+Paste actual checker output here.
+```
 
-D1. Merge vs rebase.
+`./scripts/check.sh evidence`
+
+```text
+Paste actual checker output here.
+```
+
+## Discussion Questions
+
+### D1. Merge vs Rebase
 
 I recommend rebase and fast-forward for feature branches. It keeps history clean and makes debugging easier. The disadvantage is that original commit history and merge information are lost.
 
-D2. The golden rule.
+### D2. The Golden Rule
 
-Never rebase commits that other developers are already using. It is acceptable if the team agrees to rewrite shared history and everyone coordinates. Use --force-with-lease when pushing.
+Never rebase commits that other developers are already using. It is acceptable if the team agrees to rewrite shared history and everyone coordinates. Use `--force-with-lease` when pushing.
 
-D3. --force-with-lease.
+### D3. `--force-with-lease`
 
 It checks whether the remote branch is still at the commit my local tracking branch expects. After fetching blindly, it can still overwrite a colleague's work because the expected remote position has changed.
 
-D4. Worktrees and AI agents.
+### D4. Worktrees and AI Agents
 
 Worktrees let agents work on separate branches simultaneously without creating multiple clones. They save disk space and share Git history. The main risk is conflicting changes, which I would manage through separate branches, code reviews and tests.
 
-D5. Recovery.
+### D5. Recovery
 
-First, I would check whether the work was committed or pushed. Then I would use git reflog to find previous commits and recover them using a new branch or reset. Uncommitted changes may not be recoverable through reflog.
-Declaration
+First, I would check whether the work was committed or pushed. Then I would use `git reflog` to find previous commits and recover them using a new branch or reset. Uncommitted changes may not be recoverable through reflog.
 
-    AI assistance used: yes
-    If yes, which tool and for what: ChatGPT – Git troubleshooting, command explanations and documentation assistance.
+## Declaration
+
+- **AI assistance used:** Yes
+- **If yes, which tool and for what:** ChatGPT
 
 I confirm that all command output above was produced in my own terminal, and the explanations reflect my understanding.
-
