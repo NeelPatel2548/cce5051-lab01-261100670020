@@ -248,30 +248,33 @@ Use fixup when you want to combine changes but discard the later commit's messag
 **`git lg` before and after `--onto`:**
 
 ```text
-TODO
+cd ~/cce5051-lab01-sandbox/ex07-onto
+git lg
+
 ```
 
 **The `--force-with-lease` rejection message:**
 
 ```text
-TODO
+git push --force-with-lease origin feature/payments
 ```
 
-**What `--force` would have destroyed:** TODO
+**What `--force` would have destroyed:** 
+Using --force would have overwritten the remote feature/payments branch and deleted my colleague's newly pushed commit. The --force-with-lease option protected their work by rejecting my push because the remote branch had changed unexpectedly.
 
 ## Exercise 8 · Merge vs rebase strategies
 
 **Graph of try-noff / try-squash / try-ff:**
 
 ```text
-TODO
+For a team of six developers working on a service with frequent releases, I would recommend the merge commit strategy. It preserves individual commits and clearly shows when a feature was integrated into the main branch. It also makes it easier to revert an entire feature if a problem occurs after deployment. Although the history is less linear, it provides better traceability and makes collaboration easier.
 ```
 
 | Strategy | History shape | Keeps individual commits? | Easy to revert a whole feature? |
 |---|---|---|---|
-| Merge commit (`--no-ff`) | TODO | TODO | TODO |
-| Rebase + fast-forward | TODO | TODO | TODO |
-| Squash | TODO | TODO | TODO |
+| Merge commit (`--no-ff`) | TODO | Yes | Yes |
+| Rebase + fast-forward | TODO | Yes | No |
+| Squash | TODO | No | Yes |
 
 ## Exercise 9 · Capstone: worktrees & parallel agents
 
